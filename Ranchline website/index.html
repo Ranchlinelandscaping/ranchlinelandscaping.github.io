@@ -159,7 +159,10 @@ p{margin:0}
 .bento .feat .ico{width:4.5rem;height:4.5rem}
 .bento .feat h3{font-size:var(--step-3)}
 .bento .feat p{color:var(--cream);font-size:var(--step-1);line-height:1.45;max-width:30ch}
-.bento .feat::after{content:"";position:absolute;right:-30%;bottom:-55%;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(235,115,27,.22),transparent)}
+.bento .feat{min-height:32rem;justify-content:flex-end}
+.bento .feat .feat-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;z-index:0}
+.bento .feat::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(14,13,12,.95) 0%,rgba(14,13,12,.85) 38%,rgba(14,13,12,.25) 75%,rgba(14,13,12,.1) 100%)}
+.bento .feat>*:not(.feat-img){position:relative;z-index:2}
 @media (min-width:640px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento .feat{grid-column:1/-1}}
 @media (min-width:640px) and (max-width:999px){.bento article:last-child{grid-column:1/-1}}
 @media (min-width:1000px){.bento{grid-template-columns:repeat(4,minmax(0,1fr))}.bento .feat{grid-column:span 2;grid-row:span 2;justify-content:flex-end;padding:var(--s5) var(--s4)}.bento .wide{grid-column:span 2}}
@@ -465,6 +468,7 @@ p{text-wrap:pretty}
       </div>
       <div class="bento">
         <article class="feat">
+          <img class="feat-img" src="img/Ranchline%20website%20photo/ranchline-front-yard-install.jpg" alt="A Ranchline front-yard install at dusk: black rock beds, palms and tropical plants along a stone walkway" width="1000" height="1333" loading="lazy" decoding="async">
           <svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40h32M24 40V22"/><path d="M24 26c-8 0-12-5-12-12 8 0 12 5 12 12zM24 24c7 0 11-5 11-11-7 0-11 5-11 11z"/><path d="M38 40l4-26M40 14h4"/><path d="M12 40c0-4 3-6 6-6s5 2 5 6"/></svg>
           <h3>Landscape installs</h3>
           <p>New beds planned and planted from scratch: shrubs, palms, flowers and ground cover, edged and finished with mulch or rock.</p>
