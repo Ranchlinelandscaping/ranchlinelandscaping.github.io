@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://ranchlinelandscaping.github.io/sitemap.xml
+Sitemap: https://ranchlinelandscaping.com/sitemap.xml
