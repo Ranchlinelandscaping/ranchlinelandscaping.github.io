@@ -47,7 +47,8 @@
 .offers .timer{margin-top:var(--s3)}
 .offers .timer span{background:var(--coal);border:1px solid var(--sun);color:var(--cream)}
 .work{padding:0 0 var(--s5)}
-.work .grid{display:grid;gap:var(--s3);max-width:34rem}
+.work .grid{display:grid;gap:var(--s3)}
+@media (min-width:700px){.work .grid{grid-template-columns:repeat(3,1fr)}}
 .work figure{margin:0}
 .work img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius)}
 .work figcaption{margin-top:.6rem;color:var(--tan);font-size:var(--step--1)}
@@ -115,6 +116,8 @@
       <h2 id="wk">Our crew, our work.</h2>
       <div class="grid">
         <figure><img src="img/Ranchline%20website%20photo/ranchline-crew-trimming.webp" alt="Ranchline Landscaping crew member in a Ranchline shirt with a string trimmer on a freshly cut lawn" width="720" height="960" loading="lazy"><figcaption>Our crew trimming and edging a lawn.</figcaption></figure>
+        <figure><img src="img/Ranchline%20website%20photo/ranchline-lawn-striped.webp" alt="Large lawn freshly mowed in straight stripes in front of a ranch house" width="900" height="1200" loading="lazy"><figcaption>Fresh stripes on a big ranch lawn.</figcaption></figure>
+        <figure><img src="img/Ranchline%20website%20photo/ranchline-lawn-fence.webp" alt="Freshly cut lawn along a wooden ranch fence and palm hedge" width="900" height="1200" loading="lazy"><figcaption>Cut and trimmed along the fence line.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -159,7 +162,7 @@
   </section>
 </main>
 
-<footer><div class="wrap"><div class="fine"><span>© 2026 Ranchline Landscaping</span><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div></footer>
+<footer><div class="wrap"><div class="fine"><span>© 2026 Ranchline Landscaping</span><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://g.page/r/CXjRL-mepYMeEBM/review" target="_blank" rel="noopener">Leave a Google review</a></div></div></footer>
 <script>
 (function(){try{var p=new URLSearchParams(location.search),s=p.get('utm_source'),c=p.get('utm_content');if(s){document.getElementById('came_from').value='Deals page via '+s+(c?' / '+c:'');}
 var d=p.get('deal');if(d){var r=document.querySelector('input[name=deal][value^="'+(d==='mow'?'50%':'$50')+'"]');if(r)r.checked=true;}}catch(e){}})();
