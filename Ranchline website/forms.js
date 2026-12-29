@@ -6,7 +6,7 @@ return fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accep
 [].forEach.call(document.querySelectorAll('form[data-lead]'),function(f){
 f.addEventListener('submit',function(e){e.preventDefault();if(f.dataset.busy)return;var b=f.querySelector('[type=submit]'),label=b.textContent,d={},next=f.querySelector('[name=_next]').value;
 new FormData(f).forEach(function(v,k){if(!v)return;d[k]=d[k]?d[k]+', '+v:v});if(d._honey){location.href=next;return}
-f.dataset.busy=1;b.disabled=true;b.textContent='Sending…';var old=f.querySelector('.send-fail');if(old)old.remove();
+var w=(d.name||'New')+(d.town||d.address?', '+(d.town||d.address):'')+(d.phone?' '+d.phone:'');d._subject=(f.id==='qf'?'META AD DEAL LEAD: ':'New quote request: ')+w.slice(0,90);f.dataset.busy=1;b.disabled=true;b.textContent='Sending…';var old=f.querySelector('.send-fail');if(old)old.remove();
 var a={};Object.keys(d).forEach(function(k){if(['_next','_template','_captcha','_honey'].indexOf(k)<0)a[k]=d[k]});
 post(MAIN,a).catch(function(){d._captcha='false';return post(BACKUP,d)}).then(function(){try{sessionStorage.setItem('rl_lead','1')}catch(x){}location.href=next}).catch(function(){
 delete f.dataset.busy;b.disabled=false;b.textContent=label;var t='Quote request from '+(d.name||'')+(d.town||d.address?', '+(d.town||d.address):'')+'. I need: '+(d.services||d.need||'')+(d.message?'. '+d.message:'')+'. My number: '+(d.phone||'');
