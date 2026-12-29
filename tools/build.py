@@ -41,14 +41,14 @@ def form(page,pick=''):
     opts=[s['name'] for s in S]+['Palm or tree trimming','Junk removal','Something else']
     return f'''<section class="quote light" id="quote" aria-labelledby="qt"><div class="wrap">
 <div class="side"><p class="rail"><i></i>Get a quote</p><h2 id="qt">Tell us about your yard.</h2><p>We'll call or text you back. If we need to see it first, we set a time. You get a price before any work starts.</p><p class="who">Faster? Call or text Evan:</p><a class="bigphone" href="tel:+19547039683">(954) 703-9683</a><p>Photos help. <a href="sms:+19547039683">Text us two or three</a>.</p></div>
-<form action="https://formsubmit.co/0a0671d79d38ba35fe89a1b998d96f02" method="POST">
+<form action="https://formspree.io/f/xnpddgkq" method="POST" data-lead>
 <input type="hidden" name="_subject" value="New quote request: Ranchline Landscaping website"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="{B}thanks.html"><input type="hidden" name="page" value="{e(page)}"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="row"><div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div><div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div></div>
 <div class="row"><div><label for="addr">Street address or town</label><input id="addr" name="address" autocomplete="street-address"></div><div><label for="need">What do you need?</label><select id="need" name="services">{''.join(f'<option{" selected" if o==pick else ""}>{o}</option>' for o in opts)}</select></div></div>
 <div><label for="msg">Tell us more</label><textarea id="msg" name="message" placeholder="What's there now, what you'd like, when you want it done"></textarea></div>
 <div><label for="heard">How did you find us? (optional)</label><select id="heard" name="found_us_by"><option value="">Pick one</option>{''.join(f'<option>{h}</option>' for h in HEARD)}</select></div>
 <div class="agree"><input type="checkbox" id="agree" name="agreed_to_terms" value="Yes" required><label for="agree">I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</label></div>
-<div><button class="btn btn-sun" type="submit">Send my quote request</button></div><p class="form-note">We only use your info to get back to you about your yard.</p></form></div></section>'''
+<div><button class="btn btn-sun" type="submit">Send my quote request</button></div><p class="form-note">We only use your info to get back to you about your yard.</p></form></div></section><script src="forms.js" defer></script>'''
 def page(slug,title,desc,main,graph,cur='',ogimg='img/og.png'):
     u=B+slug+'.html'; assert len(title)<=60,(slug,len(title)); assert 110<=len(desc)<=158,(slug,len(desc))
     (OUT/(slug+'.html')).write_text(f'''<!doctype html>
