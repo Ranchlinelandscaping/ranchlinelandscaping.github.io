@@ -132,7 +132,7 @@ for f in ['privacy','terms','thanks','404']:
     if f=='thanks' and 'Text us a photo of the yard' not in x: x=x.replace("We'll call or text you back about your yard.","We'll call or text you back about your yard.</p><p><a class=\"btn btn-sun\" style=\"color:var(--ink)\" href=\"sms:+19547039683\">Text us a photo of the yard</a></p><p>Photos help us price it faster.",1)
     fp.write_text(x)
 urls=['']+[m+'.html' for m in made]+['privacy.html','terms.html']
-(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{B}{u}</loc><lastmod>{TODAY if u not in ("privacy.html","terms.html") else "2026-12-03"}</lastmod></url>\n' for u in urls)+'</urlset>\n')
+(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{B}{u}</loc><lastmod>{TODAY if u!="terms.html" else "2026-12-03"}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 # home page: only the parts that repeat across the site
 fp=OUT/'index.html'; x=fp.read_text()
 x=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:ld([BIZ,{"@type":"WebSite","@id":B+"#website","name":"Ranchline Landscaping","url":B,"publisher":{"@id":B+"#business"}}]),x,count=1,flags=re.S)
