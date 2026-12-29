@@ -129,7 +129,6 @@ for f in ['privacy','terms','thanks','404']:
     if f in('privacy','terms') and 'rel="canonical"' not in x: x=x.replace('<meta name="theme-color"',f'<link rel="canonical" href="{B}{f}.html">\n<meta name="theme-color"',1)
     if f=='404' and '<base' not in x: x=x.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<base href="/">',1)
     if f=='404': x=x.replace('href="#main"','href="/404.html#main"')
-    if f=='thanks' and 'Text us a photo of the yard' not in x: x=x.replace("We'll call or text you back about your yard.","We'll call or text you back about your yard.</p><p><a class=\"btn btn-sun\" style=\"color:var(--ink)\" href=\"sms:+19547039683\">Text us a photo of the yard</a></p><p>Photos help us price it faster.",1)
     fp.write_text(x)
 urls=['']+[m+'.html' for m in made]+['privacy.html','terms.html']
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{B}{u}</loc><lastmod>{TODAY if u!="terms.html" else "2026-12-03"}</lastmod></url>\n' for u in urls)+'</urlset>\n')
