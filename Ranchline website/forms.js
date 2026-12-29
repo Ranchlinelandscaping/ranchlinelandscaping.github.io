@@ -4,6 +4,8 @@ var MAIN='https://formspree.io/f/xaejvpda',BACKUP='https://formsubmit.co/ajax/0a
 function post(url,data){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},12000);
 return fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:c?c.signal:undefined}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error(r.status);return r.json().catch(function(){return{}})}).then(function(j){if(String(j.success)==='false')throw new Error('refused')})}
 [].forEach.call(document.querySelectorAll('form[data-lead]'),function(f){
+var ph=f.querySelector('[name=phone]');function okPhone(){var n=ph.value.replace(/\D/g,'');ph.setCustomValidity(!n||n.length===10||(n.length===11&&n[0]==='1')?'':'Please enter a 10-digit phone number so we can call you.')}
+if(ph){ph.addEventListener('input',okPhone);okPhone()}
 f.addEventListener('submit',function(e){e.preventDefault();if(f.dataset.busy)return;var b=f.querySelector('[type=submit]'),label=b.textContent,d={},next=f.querySelector('[name=_next]').value;
 new FormData(f).forEach(function(v,k){if(!v)return;d[k]=d[k]?d[k]+', '+v:v});if(d._honey){location.href=next;return}
 /* No phone number here: Formspree drops mail with one in the subject. */var w=(d.name||'New')+(d.town||d.address?', '+(d.town||d.address):'');d._subject=(f.id==='qf'?'META AD DEAL LEAD: ':'New quote request: ')+w.slice(0,90);f.dataset.busy=1;b.disabled=true;b.textContent='Sending…';var old=f.querySelector('.send-fail');if(old)old.remove();
