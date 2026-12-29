@@ -1,6 +1,6 @@
 /* Sends every quote form. Tries Formspree, then FormSubmit; if both fail, offers the same details as a ready-to-send text. */
 (function(){
-var MAIN='https://formspree.io/f/xnpddgkq',BACKUP='https://formsubmit.co/ajax/0a0671d79d38ba35fe89a1b998d96f02';
+var MAIN='https://formspree.io/f/xaejvpda',BACKUP='https://formsubmit.co/ajax/0a0671d79d38ba35fe89a1b998d96f02';
 function post(url,data){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},12000);
 return fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:c?c.signal:undefined}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error(r.status);return r.json().catch(function(){return{}})}).then(function(j){if(String(j.success)==='false')throw new Error('refused')})}
 [].forEach.call(document.querySelectorAll('form[data-lead]'),function(f){
