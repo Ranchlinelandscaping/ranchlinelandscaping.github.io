@@ -233,7 +233,7 @@ fieldset{border:0;margin:0;padding:0}
 .form-note{font-size:var(--step--1);color:var(--brown)}
 
 /* footer */
-footer{padding:var(--s5) 0 calc(var(--s5) + 4rem);border-top:1px solid var(--rule-dark);color:var(--tan)}
+footer{padding:var(--s5) 0 var(--s5);border-top:1px solid var(--rule-dark);color:var(--tan)}
 footer .wrap{display:grid;gap:var(--s4)}
 footer img{width:min(320px,80%)}
 footer a{color:var(--cream)}
@@ -241,12 +241,6 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 footer .fine{grid-column:1/-1;border-top:1px solid var(--rule-dark);padding-top:var(--s3);display:flex;flex-wrap:wrap;gap:1rem 2rem;font-size:var(--step--1)}
 @media (min-width:900px){footer .wrap{grid-template-columns:2fr 1fr 1fr}footer{padding-bottom:var(--s5)}}
 
-/* sticky phone bar on mobile */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule-dark);border-top:1px solid var(--rule-dark)}
-.dock a{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.6rem;background:var(--ink);font-weight:700;text-decoration:none}
-.dock a:first-child{background:var(--sun);color:var(--ink)}
-.dock svg{width:1.2em;height:1.2em}
-@media (min-width:900px){.dock{display:none}}
 
 /* simple pages */
 .page{padding:var(--s5) 0 var(--s6)}
@@ -316,6 +310,7 @@ p{text-wrap:pretty}
 @media (max-width:400px){.rail{letter-spacing:.12em;font-size:.8rem}}
 
 /* shared by every page: menu on phones, service and town pages */
+@media (max-width:899px){.top{backdrop-filter:none;background:var(--ink)}.facts{backdrop-filter:none}}
 .top-act{display:flex;gap:.5rem;align-items:center}
 @media (max-width:480px){.top .call svg{display:none}}
 .menu summary{list-style:none;cursor:pointer;min-height:2.75rem;display:flex;align-items:center;padding:0 .9rem;border:2px solid var(--rule-dark);border-radius:var(--radius);font-weight:700;font-size:1rem}

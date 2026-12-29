@@ -8,7 +8,6 @@ OUT=pathlib.Path(__file__).resolve().parent.parent/'Ranchline website'; B='https
 FB='https://www.facebook.com/profile.php?id=61597092430156'; REV='https://g.page/r/CXjRL-mepYMeEBM/review'
 sn={s['slug']:s for s in S}; e=html.escape
 PHONE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>'
-MSG='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4z"/></svg>'
 NAV=[('services.html','Services'),('projects.html','Our work'),('service-area.html','Where we work'),('about.html','About'),('faq.html','Questions'),('contact.html','Get a quote')]
 links=lambda cur='':''.join(f'<a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a>' for h,t in NAV)
 def header(cur=''): return f'''<a class="skip" href="#main">Skip to content</a>
@@ -26,8 +25,7 @@ FOOT=f'''<footer>
     <ul aria-label="Towns">{''.join(f'<li><a href="landscaping-{t["slug"]}.html">{t["name"]}</a></li>' for t in T)}<li><a href="faq.html">Common questions</a></li><li><a href="{REV}" target="_blank" rel="noopener">Leave a Google review</a></li></ul>
     <div class="fine"><span>© {TODAY[:4]} Ranchline Landscaping</span><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
   </div>
-</footer>
-<nav class="dock" aria-label="Contact"><a href="tel:+19547039683">{PHONE}Call now</a><a href="sms:+19547039683">{MSG}Text us</a></nav>'''
+</footer>'''
 BIZ={"@type":"HomeAndConstructionBusiness","@id":B+"#business","name":"Ranchline Landscaping","url":B,"telephone":"+1-954-703-9683","logo":B+"img/og.png","image":[B+"img/photos/front-yard-1000.webp",B+"img/og.png"],
  "description":"Landscaping company based in Southwest Ranches, Florida. Landscape redesign and installation, rock and mulch beds, sod, planting, lawn maintenance, cleanups and lot clearing.",
  "address":{"@type":"PostalAddress","addressLocality":"Southwest Ranches","addressRegion":"FL","addressCountry":"US"},"sameAs":[FB],"founder":{"@type":"Person","name":"Evan"},
@@ -138,5 +136,5 @@ urls=['']+[m+'.html' for m in made]+['privacy.html','terms.html']
 # home page: only the parts that repeat across the site
 fp=OUT/'index.html'; x=fp.read_text()
 x=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:ld([BIZ,{"@type":"WebSite","@id":B+"#website","name":"Ranchline Landscaping","url":B,"publisher":{"@id":B+"#business"}}]),x,count=1,flags=re.S)
-x=re.sub(r'<header class="top">.*?</header>',lambda m:header().split('\n',1)[1],x,count=1,flags=re.S); x=re.sub(r'<footer>.*?</footer>\s*<nav class="dock".*?</nav>',lambda m:FOOT,x,count=1,flags=re.S); fp.write_text(x)
+x=re.sub(r'<header class="top">.*?</header>',lambda m:header().split('\n',1)[1],x,count=1,flags=re.S); x=re.sub(r'<footer>.*?</footer>(?:\s*<nav class=\"dock\".*?</nav>)?',lambda m:FOOT,x,count=1,flags=re.S); fp.write_text(x)
 print(len(made),'pages built')
